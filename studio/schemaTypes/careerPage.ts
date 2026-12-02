@@ -47,6 +47,12 @@ export default defineType({
           title: 'Offre',
           fields: [
             defineField({
+              name: 'isVisible',
+              title: "Afficher l'offre sur le site",
+              type: 'boolean',
+              initialValue: true
+            }),
+            defineField({
               name: 'title',
               title: 'Titre du poste',
               type: 'localizedString',
@@ -158,11 +164,13 @@ export default defineType({
             select: {
               title: 'title',
               subtitle: 'level',
-              media: 'image'
+              media: 'image',
+              isVisible: 'isVisible'
             },
-            prepare({title, subtitle, media}) {
+            prepare({title, subtitle, media, isVisible}) {
+              const name = title?.fr || 'Sans titre'
               return {
-                title: title?.fr || 'Sans titre',
+                title: isVisible === false ? `${name} (masquée)` : name,
                 subtitle,
                 media
               }

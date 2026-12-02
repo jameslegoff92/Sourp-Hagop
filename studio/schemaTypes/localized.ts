@@ -60,7 +60,7 @@ const richBlockMember = defineArrayMember({
         type: 'object',
         title: 'Link',
         fields: [
-          { name: 'href', type: 'url', title: 'URL' }
+          { name: 'href', type: 'url', title: 'URL', validation: (rule) => rule.uri({ scheme: ['http', 'https', 'mailto', 'tel'] }) }
         ]
       }
     ]

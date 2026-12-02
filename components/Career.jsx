@@ -287,11 +287,11 @@ function JobCard({ job, index, onSelect }) {
             <Title>{toSentenceCase(job.title)}</Title>
             {job.level && <Level>{job.level}</Level>}
 
-            {Array.isArray(job.shortDescription) && job.shortDescription.length > 0 && (
+{/*             {Array.isArray(job.shortDescription) && job.shortDescription.length > 0 && (
               <ShortDesc>
                 <PortableText value={job.shortDescription} />
               </ShortDesc>
-            )}
+            )} */}
 
             {(typeTags.length > 0 || locationTags.length > 0 || job.deadline) && (
               <Tags>
