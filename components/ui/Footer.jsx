@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import css from './Footer.module.css';
 
 export const AnimatedMenuLink = ({ href, children, external }) => (
@@ -98,6 +99,7 @@ const Footer = () => {
                     p1: (chunks) => <p>{chunks}</p>,
                     p2: (chunks) => <p>{chunks}</p>,
                 })}
+                <Link href="/confidentialite" className={css.legalLink}>{t('nav.privacy')}</Link>
         </div>
 
     </footer>

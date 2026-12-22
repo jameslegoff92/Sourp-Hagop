@@ -9,8 +9,9 @@
 @media (min-width: 1114px) {
   .nav {
     display: flex;
-    width: 35.125rem;
-    justify-content: space-around;
+    /* Was a fixed width (35.125rem) sized for exactly five links - a gap
+       keeps the same spacing whatever the number of items. */
+    gap: 1.5rem;
   }
 }
 

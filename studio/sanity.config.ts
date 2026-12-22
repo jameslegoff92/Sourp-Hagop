@@ -2,7 +2,7 @@ import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
-import structure from './structure'
+import structure, {SINGLETON_TYPES} from './structure'
 
 export default defineConfig({
   name: 'default',
@@ -19,5 +19,12 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
+    templates: (templates) => templates.filter(({schemaType}) => !SINGLETON_TYPES.includes(schemaType)),
+  },
+  document: {
+    actions: (actions, {schemaType}) =>
+      SINGLETON_TYPES.includes(schemaType)
+        ? actions.filter(({action}) => !['duplicate', 'delete', 'unpublish'].includes(action ?? ''))
+        : actions,
   },
 })

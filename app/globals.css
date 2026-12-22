@@ -22,6 +22,19 @@
   --secondary-color: rgba(0, 125, 195, 0.1);
   --tertiary-color: rgba(134, 193, 225, 1);
 
+  /* Editorial pages (Nouveautés, articles, privacy policy) - colours from
+     their maquettes that the palette above didn't have. */
+  --text-heading: #16324f;
+  --text-body: #3d4651;
+  --text-muted: #6b7785;
+  --surface-muted: #f4f8fb;
+  --surface-placeholder: #d6e6f2;
+  --surface-dark: #10263a;
+  --border-subtle: #dbe6ef;
+  /* Header lays a 30% black overlay over this, which renders as the
+     maquettes' #22506f hero band. */
+  --hero-fallback: #31729f;
+
   /* Spacing */
   --spacing-0: 0.25rem;
   --spacing-1: 0.5rem; /* 8px */

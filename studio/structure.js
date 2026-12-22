@@ -1,3 +1,11 @@
+// Singletons are opened by fixed document id, so editors can't create a
+// second copy (queries read `[0]`). Their types are also hidden from the
+// global "new document" menu in sanity.config.ts (SINGLETON_TYPES).
+export const SINGLETON_TYPES = ['newsPage', 'privacyPage']
+
+const singleton = (S, type, title) =>
+    S.listItem().title(title).id(type).child(S.document().schemaType(type).documentId(type))
+
 export default (S) =>
     S.list()
         .title('Content')
@@ -13,6 +21,16 @@ export default (S) =>
                     S.list()
                         .title("Top navigation")
                         .items([
+                            S.listItem()
+                                .title('Nouveautés')
+                                .child(
+                                    S.list()
+                                        .title('Nouveautés')
+                                        .items([
+                                            singleton(S, 'newsPage', 'Page Nouveautés'),
+                                            S.documentTypeListItem('article').title('Articles'),
+                                        ])
+                                ),
                             S.documentTypeListItem('careerPage').title('Carrières'),
                             S.documentTypeListItem('calendarPage').title('Calendrier'),
                             S.documentTypeListItem('rentalSpacesPage').title('Locations'),
@@ -27,6 +45,8 @@ export default (S) =>
                         .schemaType('navigation')
                         .documentId('navigation')
                 ),
+
+            singleton(S, 'privacyPage', 'Politique de confidentialité'),
 
             S.divider(),
 

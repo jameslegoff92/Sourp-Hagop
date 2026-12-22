@@ -5,10 +5,12 @@ import { routing } from "@/i18n/routing";
 import { PUBLIC_ROUTES } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site-url";
 
-// /confidentialite and /termes are included here like every other public
-// route, even though both are static, locale-blind English legal pages
-// (no Header/Footer, no useTranslations - see app/[locale]/confidentialite
-// /page.jsx) that render byte-identical content at their fr and hy URLs.
+// /termes is included here like every other public route, even though it
+// is a static, locale-blind English legal page (no Header/Footer, no
+// useTranslations - see app/[locale]/termes/page.jsx) that renders
+// byte-identical content at its fr and hy URLs. (/confidentialite used to be
+// the same; it is now Sanity-driven and localized.) Article pages
+// (/nouveautes/[slug]) are not listed yet - see the implementation report.
 // That's still a case for hreflang, not against it: without it, Google has
 // two indexable URLs with identical content and no declared relationship
 // between them - the classic duplicate-content situation hreflang exists

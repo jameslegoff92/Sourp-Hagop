@@ -72,6 +72,7 @@ const navList = [
 ];
 
 const navItems = [
+  { titleKey: "quickLinks.news", url: "/nouveautes" },
   { titleKey: "quickLinks.careers", url: "/carrieres" },
   { titleKey: "quickLinks.calendar", url: "/about" },
   { titleKey: "quickLinks.locations", url: "/locations" },

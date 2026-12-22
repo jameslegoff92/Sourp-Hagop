@@ -10,7 +10,7 @@
 
 Trois zones du site sont délibérément absentes de ce document. Ce ne sont pas des oublis — ce sont des décisions prises et documentées : les deux premières pendant la phase 6B (voir `docs/dettes-preexistantes.md`, items (r) et (v) pour le détail complet), la troisième lors de la mise en place de l'avis relatif aux témoins (branche `feat/cookie-notice`) :
 
-1. **Les pages `/confidentialite` (politique de confidentialité) et `/termes` (conditions d'utilisation) resteront uniquement en anglais**, dans les deux langues du site. Ce texte n'est pas du contenu de l'école traduit en anglais par erreur — c'est un gabarit juridique générique anglais, jamais adapté ni relu, produit par un outil automatisé. Une école québécoise traitant des données de mineurs ne devrait pas se contenter d'un gabarit générique non vérifié ; une révision juridique est nécessaire avant toute décision sur ce texte (le traduire, le remplacer, ou le faire réviser). Ce n'est pas une tâche de traduction — ni cette phase technique ni ce document ne s'y substituent.
+1. *(Mise à jour décembre 2026 : `/confidentialite` est désormais une page gérée dans Sanity, en français et en arménien — ce point ne concerne plus que `/termes`. Le texte juridique saisi dans Sanity demande toujours la révision décrite ici.)* **Les pages `/confidentialite` (politique de confidentialité) et `/termes` (conditions d'utilisation) resteront uniquement en anglais**, dans les deux langues du site. Ce texte n'est pas du contenu de l'école traduit en anglais par erreur — c'est un gabarit juridique générique anglais, jamais adapté ni relu, produit par un outil automatisé. Une école québécoise traitant des données de mineurs ne devrait pas se contenter d'un gabarit générique non vérifié ; une révision juridique est nécessaire avant toute décision sur ce texte (le traduire, le remplacer, ou le faire réviser). Ce n'est pas une tâche de traduction — ni cette phase technique ni ce document ne s'y substituent.
 
 2. **Le niveau, le type et le lieu de chaque offre d'emploi sur la page Carrières resteront en français**, même sur la version arménienne du site. Ces trois informations ne sont pas du texte d'interface codé dans le site — ce sont des champs de texte libre saisis directement par le personnel de l'école dans l'outil de gestion de contenu (Sanity). Les traduire demanderait de modifier la façon dont ces champs sont stockés et gérés, une décision qui appartient au porteur du projet, pas à ce livrable de traduction.
 
@@ -663,3 +663,45 @@ Ces chaînes sont du texte fonctionnel anglais (boutons de connexion à des serv
 ---
 
 *Document généré à la fin de la phase 6B (extraction des chaînes d'interface, `i18n` branche). `messages/fr.json`/`messages/hy.json` contiennent 335 clés au total ; ce document liste chacune d'elles, regroupées par page plutôt que par ordre technique. Les 8 chaînes anglaises de la section B (« décision délibérée ») sont incluses dans les 335 mais ne font pas partie du travail de traduction — voir la note qui les accompagne.*
+
+---
+
+## Ajout de décembre 2026 — Nouveautés et politique de confidentialité
+
+30 clés ajoutées avec les pages Nouveautés (`components/news/`) et la nouvelle politique de confidentialité (`components/Confidentialite.jsx`). Dans `messages/hy.json`, elles portent pour l'instant le **texte français** (même pratique que pour `CookieNotice.*`) : à traduire. Le contenu éditorial de ces pages (articles, sections de la politique) se saisit dans Sanity, pas ici.
+
+| Texte français | Où ça apparaît | Clé |
+|---|---|---|
+| Nouveautés | Barre du haut et menu mobile, premier lien | `TopNav.items.news`, `Nav.quickLinks.news` |
+| POLITIQUE DE CONFIDENTIALITÉ | Pied de page, lien sous le slogan | `Footer.nav.privacy` |
+| Dernière mise à jour : {date} | Politique de confidentialité, sous l'en-tête | `Privacy.lastUpdated` |
+| Toutes | Nouveautés, premier filtre | `News.all` |
+| Vie scolaire · Événements · Sorties · Arts et culture · Sports · Communauté | Nouveautés, filtres et étiquette de catégorie des articles | `News.categories.*` (6 clés) |
+| Filtrer par catégorie | Nouveautés, libellé lu par les lecteurs d'écran | `News.filterLabel` |
+| Rechercher un article | Nouveautés, champ de recherche | `News.searchPlaceholder` |
+| À la une | Nouveautés, pastille de l'article vedette | `News.featured` |
+| Galerie · Vidéo | Nouveautés, pastille sur l'image d'une carte | `News.gallery`, `News.video` |
+| Lire l’article · Lire la suite | Nouveautés, lien de l'article vedette / des cartes | `News.readArticle`, `News.readMore` |
+| Voir plus d’articles | Nouveautés, bouton sous la grille | `News.loadMore` |
+| Aucun article ne correspond à votre recherche. | Nouveautés, aucun résultat | `News.noResults` |
+| Par {author} | Article, sous le titre | `News.byAuthor` |
+| Galerie photos | Article, titre de la galerie | `News.galleryTitle` |
+| Lire la vidéo | Article, bouton lecture (lecteurs d'écran) | `News.playVideo` |
+| Retour aux nouveautés | Article, lien de retour | `News.backToNews` |
+| Copier le lien · Lien copié | Article, bouton de partage et sa confirmation | `News.copyLink`, `News.linkCopied` |
+| Article précédent · Article suivant | Article, navigation en bas de page | `News.previous`, `News.next` |
+| Autres articles | Article, libellé de cette navigation (lecteurs d'écran) | `News.otherArticles` |
+
+### Section Nouveautés de la page d'accueil (21 décembre 2026)
+
+9 clés, même pratique (texte français dans `messages/hy.json`, à traduire).
+
+| Texte français | Où ça apparaît | Clé |
+|---|---|---|
+| La vie à l’école | Accueil, surtitre de la section Nouveautés | `HomeNews.subtitle` |
+| NOUVEAUTÉS | Accueil, titre de la section | `HomeNews.title` |
+| Voir toutes les nouveautés | Accueil, lien sous le carrousel | `HomeNews.viewAll` |
+| carrousel | Accueil, type de la section (lecteurs d'écran) | `HomeNews.carousel` |
+| Articles précédents · Articles suivants | Accueil, flèches du carrousel (lecteurs d'écran) | `HomeNews.previous`, `HomeNews.next` |
+| Mettre le défilement en pause · Reprendre le défilement | Accueil, bouton pause/lecture (lecteurs d'écran) | `HomeNews.pause`, `HomeNews.play` |
+| Position {n} sur {total} | Accueil, points du carrousel (lecteurs d'écran) | `HomeNews.goTo` |

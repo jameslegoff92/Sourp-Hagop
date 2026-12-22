@@ -41,6 +41,8 @@ const richBlockMember = defineArrayMember({
   type: 'block',
   styles: [
     { title: 'Normal', value: 'normal' },
+    { title: 'Heading 2', value: 'h2' },
+    { title: 'Heading 3', value: 'h3' },
     { title: 'Heading 4', value: 'h4' },
     { title: 'Heading 5', value: 'h5' }
   ],
@@ -85,4 +87,71 @@ export const localizedBlock = defineType({
       of: [richBlockMember]
     }),
   ]
+})
+
+// Article body: the same rich text as localizedBlock, plus two media blocks
+// placed between paragraphs (a row of captioned images and a video). Media
+// is per-locale like the text around it; an empty `hy` body falls back to
+// `fr` as a whole (lib/localizedFieldQuery.js#localizedBlock), so editors
+// only need to fill the French body.
+const captionedImage = defineArrayMember({
+  type: 'image',
+  options: {hotspot: true},
+  fields: [
+    defineField({name: 'alt', title: 'Texte alternatif', type: 'string'}),
+    defineField({name: 'caption', title: 'Légende', type: 'string'}),
+  ],
+})
+
+const articleBodyMembers = [
+  richBlockMember,
+  defineArrayMember({
+    name: 'imageRow',
+    title: "Rangée d'images",
+    type: 'object',
+    fields: [
+      defineField({
+        name: 'images',
+        title: 'Images (1 à 3)',
+        type: 'array',
+        of: [captionedImage],
+        validation: (rule) => rule.required().min(1).max(3),
+      }),
+    ],
+    preview: {
+      select: {media: 'images.0', caption: 'images.0.caption'},
+      prepare: ({media, caption}) => ({title: "Rangée d'images", subtitle: caption, media}),
+    },
+  }),
+  defineArrayMember({
+    name: 'videoEmbed',
+    title: 'Vidéo (YouTube ou Vimeo)',
+    type: 'object',
+    fields: [
+      defineField({
+        name: 'url',
+        title: 'Lien de la vidéo',
+        type: 'url',
+        validation: (rule) =>
+          rule.required().custom((url?: string) =>
+            !url || /youtu\.?be|vimeo\.com/.test(url) ? true : 'Lien YouTube ou Vimeo seulement'
+          ),
+      }),
+      defineField({name: 'caption', title: 'Légende', type: 'string'}),
+    ],
+    preview: {
+      select: {title: 'caption', subtitle: 'url'},
+      prepare: ({title, subtitle}) => ({title: title || 'Vidéo', subtitle}),
+    },
+  }),
+]
+
+export const localizedArticleBody = defineType({
+  name: 'localizedArticleBody',
+  title: "Corps de l'article localisé",
+  type: 'object',
+  fields: [
+    defineField({name: 'fr', title: 'Français 🇫🇷', type: 'array', of: articleBodyMembers}),
+    defineField({name: 'hy', title: 'Հայերէն 🇦🇲', type: 'array', of: articleBodyMembers}),
+  ],
 })

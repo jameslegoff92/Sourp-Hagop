@@ -1,4 +1,4 @@
-import { localizedString, localizedText, localizedBlock } from './localized'
+import { localizedString, localizedText, localizedBlock, localizedArticleBody } from './localized'
 import navigation from './navigation'
 import homePage from './homePage'
 import historyPage from './historyPage'
@@ -31,11 +31,15 @@ import protecteurNationalPage from './protecteurNationalPage'
 import agoraPage from './agoraPage'
 import alertBanner from './alertBanner';
 import calendarPage from './calendarPage'
+import newsPage from './newsPage'
+import article from './article'
+import privacyPage from './privacyPage'
 
 export const schemaTypes = [
   localizedString,
   localizedText,
   localizedBlock,
+  localizedArticleBody,
   navigation,
   alertBanner,
   homePage, 
@@ -47,6 +51,9 @@ export const schemaTypes = [
   protecteurNationalPage,
   careerPage,
   calendarPage,
+  newsPage,
+  article,
+  privacyPage,
   projetPrimairePage,
   projetPrescolairePage,
   projetSecondairePage,

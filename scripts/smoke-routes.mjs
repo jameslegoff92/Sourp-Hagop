@@ -8,8 +8,8 @@
 // (React error #31, full white-screen crash) when it tested only 5 of the
 // 33 routes by hand.
 //
-// Walks all 33 static locale routes in both fr (unprefixed) and hy
-// (/hy-prefixed) - 66 URLs - against an already-running server (this does
+// Walks all 34 static locale routes in both fr (unprefixed) and hy
+// (/hy-prefixed) - 68 URLs - against an already-running server (this does
 // NOT start the server itself; run `npm run build && npm run start` first,
 // pointed at whichever dataset SANITY_PUBLIC_DATASET/.env.local resolves to).
 //
@@ -43,8 +43,8 @@ const MIN_BODY_TEXT_OVERRIDES = {
   "/admin/login": 20,
 };
 
-if (ROUTES.length !== 33) {
-  console.error(`[smoke] ROUTES has ${ROUTES.length} entries, expected 33 - fix the list before trusting this run.`);
+if (ROUTES.length !== 34) {
+  console.error(`[smoke] ROUTES has ${ROUTES.length} entries, expected 34 - fix the list before trusting this run.`);
   process.exit(1);
 }
 

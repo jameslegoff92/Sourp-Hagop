@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 const navItems = [
 /*   { titleKey: "", url: "https://eash50.wixsite.com/site", logo: "/images/header/50e-logo-secmenu.svg", },
  */
+  { titleKey: "items.news", url: "/nouveautes" },
   { titleKey: "items.careers", url: "/carrieres" },
   { titleKey: "items.calendar", url: "/calendrier" },
   { titleKey: "items.locations", url: "/locations" },

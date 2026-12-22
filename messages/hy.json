@@ -19,6 +19,49 @@
     "policyLinkText": "Politique de confidentialité",
     "acknowledge": "Fermer"
   },
+  "Privacy": {
+    "lastUpdated": "Dernière mise à jour : {date}"
+  },
+  "News": {
+    "all": "Toutes",
+    "categories": {
+      "vieScolaire": "Vie scolaire",
+      "evenements": "Événements",
+      "sorties": "Sorties",
+      "artsCulture": "Arts et culture",
+      "sports": "Sports",
+      "communaute": "Communauté"
+    },
+    "filterLabel": "Filtrer par catégorie",
+    "searchPlaceholder": "Rechercher un article",
+    "featured": "À la une",
+    "gallery": "Galerie",
+    "video": "Vidéo",
+    "readArticle": "Lire l’article",
+    "readMore": "Lire la suite",
+    "loadMore": "Voir plus d’articles",
+    "noResults": "Aucun article ne correspond à votre recherche.",
+    "byAuthor": "Par {author}",
+    "galleryTitle": "Galerie photos",
+    "playVideo": "Lire la vidéo",
+    "backToNews": "Retour aux nouveautés",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "previous": "Article précédent",
+    "next": "Article suivant",
+    "otherArticles": "Autres articles"
+  },
+  "HomeNews": {
+    "subtitle": "La vie à l’école",
+    "title": "NOUVEAUTÉS",
+    "viewAll": "Voir toutes les nouveautés",
+    "carousel": "carrousel",
+    "previous": "Articles précédents",
+    "next": "Articles suivants",
+    "pause": "Mettre le défilement en pause",
+    "play": "Reprendre le défilement",
+    "goTo": "Position {n} sur {total}"
+  },
   "Footer": {
     "logoAlt": "School Logo",
     "osblLogoAlt": "OSBL Logo",
@@ -32,7 +75,8 @@
       "foundation": "ՀԻՄՆԱԴՐԱՄԸ",
       "alumni": "ՍՈՒՐԲ ՅԱԿՈԲ ՎԱՐԺԱՐԱՆԻ ՆԱԽԿԻՆ ԱՇԱԿԵՐՏՆԵՐՈՒ ՄԻՈՒԹԻՒՆ",
       "spaceRentals": "ՎԱՅՐԵՐ",
-      "contactUs": "NOUS JOINDRE"
+      "contactUs": "NOUS JOINDRE",
+      "privacy": "POLITIQUE DE CONFIDENTIALITÉ"
     },
     "socialAlt": {
       "facebook": "Facebook",
@@ -100,6 +144,7 @@
       }
     },
     "quickLinks": {
+      "news": "Nouveautés",
       "careers": "Ասպարէզներ",
       "calendar": "Օրացոյց",
       "locations": "Վայրեր",
@@ -110,6 +155,7 @@
     "portalLink": "Հարթակ",
     "legacyLogoAlt": "50e logo",
     "items": {
+      "news": "Nouveautés",
       "careers": "Ասպարէզներ",
       "calendar": "Օրացոյց",
       "locations": "Վայրեր",

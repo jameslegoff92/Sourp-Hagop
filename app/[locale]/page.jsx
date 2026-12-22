@@ -14,17 +14,19 @@ import CalendarWrapper from "@/components/display/CalendarWrapper";
 const Intro = dynamic(() => import("@/components/display/Intro"));
 const Values = dynamic(() => import("@/components/ui/Values"));
 const Strengths = dynamic(() => import("@/components/ui/Strength"));
+const NewsCarousel = dynamic(() => import("@/components/news/NewsCarousel"));
 const Footer = dynamic(() => import("@/components/ui/Footer"));
 
-import { getHomePage, getAlertBanner } from '@/lib/sanity-queries';
+import { getHomePage, getAlertBanner, getLatestArticles } from '@/lib/sanity-queries';
 
 export default async function Homepage({ params }) {
     const { locale } = await params;
     setRequestLocale(locale);
   const t = await getTranslations("HomePage");
-  const [data, alertData] = await Promise.all([
+  const [data, alertData, latestArticles] = await Promise.all([
     getHomePage(locale),
     getAlertBanner(locale),
+    getLatestArticles(locale),
   ]);
 
   const videoUrl = data?.heroVideo?.asset?.url;
@@ -49,6 +51,7 @@ export default async function Homepage({ params }) {
         strengths={data?.strengthsSection?.strengths || []}
       />
       <CalendarWrapper />
+      <NewsCarousel articles={latestArticles} />
     {/*   <InstagramData /> */}
       <Footer />
     </>

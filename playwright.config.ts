@@ -26,7 +26,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    // baseURL: 'http://127.0.0.1:3000',
+    baseURL: 'http://localhost:3100',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -70,10 +70,15 @@ export default defineConfig({
     // },
   ],
 
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://127.0.0.1:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+  /* Dedicated dev server in Sanity fixture mode (lib/sanity.js): Sanity is
+     replaced by an empty local dataset, so test runs make zero API requests and
+     every page renders the placeholder content (lib/placeholderContent.js).
+     Own port and build folder, so it never collides with `npm run dev` on :3000. */
+  webServer: {
+    command: 'npx next dev -p 3100',
+    url: 'http://localhost:3100/confidentialite',
+    env: { SANITY_FIXTURES: '1', NEXT_DIST_DIR: '.next-e2e' },
+    reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
+  },
 });

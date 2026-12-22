@@ -55,8 +55,9 @@ for (const entry of allowlistRaw) {
 }
 const allowlist = new Map(allowlistRaw.map((e) => [e.text.trim(), e.reason]));
 
-// Excluded entirely, not via the string-level allowlist: these two pages are
-// ~100% generic English legal boilerplate from a "Privacy Policy Generator"
+// Excluded entirely, not via the string-level allowlist: /termes is
+// ~100% generic English legal boilerplate (as /confidentialite was, until it
+// became a Sanity-driven page in components/Confidentialite.jsx) from a "Privacy Policy Generator"
 // template (confirmed by reading them - "Last updated: August 27, 2024",
 // definitions of "Interpretation", etc.) - never translated to French in the
 // first place, let alone reviewed. That's a separate, serious, pre-existing
@@ -66,7 +67,6 @@ const allowlist = new Map(allowlistRaw.map((e) => [e.text.trim(), e.reason]));
 // reason each; listing ~196 boilerplate legal sentences one by one there
 // would misrepresent them as reviewed, kept-as-is copy.
 const EXCLUDED_FILES = [
-  "app/[locale]/confidentialite/page.jsx",
   "app/[locale]/termes/page.jsx",
 ];
 

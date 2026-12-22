@@ -30,7 +30,8 @@ const HeaderImage = styled.div`
   left: 0;
   width: 100%;
   height: 105%;
-  background-image: url(${props => props.src});
+  background-color: var(--hero-fallback); /* shown until an image is set in Sanity */
+  background-image: ${props => (props.src ? `url(${props.src})` : "none")};
   background-size: cover;
   background-position: center;
   z-index: -1;
